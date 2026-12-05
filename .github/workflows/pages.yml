@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -32,5 +33,28 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: astro/dist
+      # The upload can be finalized before the artifact is visible to Pages.
+      # Wait for GitHub's Actions API to report the artifact before deploying.
+      - name: Wait for Pages artifact availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 24); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' 2>/dev/null) || count=0
+            if [ "$count" = "1" ]; then
+              echo "Found github-pages artifact. Allowing Pages metadata to settle."
+              sleep 12
+              exit 0
+            fi
+            if [ "$count" -gt 1 ] 2>/dev/null; then
+              echo "::error::Multiple github-pages artifacts found. Start a fresh workflow run."
+              exit 1
+            fi
+            echo "Waiting for github-pages artifact ($attempt/24)..."
+            sleep 5
+          done
+          echo "::error::github-pages artifact not visible within 120 seconds."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
