@@ -135,18 +135,6 @@ Review the remaining settings, including deployment topology, and submit the req
 
 ![Create SQL Server: deployment topology](/assets/images/dsm-deployment/dsm-p5-06.png)
 
-At this point my OneNote notes say the SQL Server instance is finished. I haven't included a completed-instance screenshot in the source material, so I'd like to add one here to show the resulting instance and its status.
-
-<!-- TODO: Insert verified SQL Server instance screenshot, without passwords or secrets. -->
-
-## 7. PostgreSQL: the next instance
-
-The same DSM setup can also expose PostgreSQL through an appropriate Data Service Policy. My notes include the policy overview but do not yet show a PostgreSQL creation wizard or a finished PostgreSQL instance.
-
-Rather than invent steps or screenshots I haven't captured, I'll complete this section with the actual PostgreSQL deployment from the lab.
-
-<!-- TODO: Add PostgreSQL creation flow, selected policy, and final instance screenshot. -->
-
 ## Final thoughts
 
 What I like about this approach is the split of responsibilities. The platform team prepares DSM, the provider organization, images and policies; then database instances can be provisioned through VCF Automation.
