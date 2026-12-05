@@ -4,6 +4,7 @@ description: "A hands-on walkthrough of deploying DSM through VCF Automation, cr
 slug: "deployment-of-dsm"
 publishedAt: 2026-12-01
 draft: false
+cover: "/assets/images/implementering_av_dsm_med_vcf_automation.png"
 ---
 
 # Deploying Data Services Manager through VCF Automation
