@@ -275,8 +275,6 @@ Downloading the software and making it consumable by VCF are two separate activi
 
 The VCF Download Tool supports depot-related operations, but their parameters and prerequisites depend on the destination and release. This walkthrough stops at preparing the local content; uploading or deploying it was not part of this test.
 
-For more information, see [VCF 9.1 – Side-loading VCF binaries into VCF Installer & Fleet Depot Service](https://williamlam.com/2026/06/vcf-9-1-side-loading-vcf-binaries-into-vcf-installer-fleet-depot-service-for-air-gapped-environments.html).
-
 ## 11. A few troubleshooting tips
 
 Use command-specific help to check options before executing a download:
